@@ -1,0 +1,70 @@
+import { Callout } from "nextra/components";
+
+# Özel Büyüler
+PNX üzerinde kendi özel büyülerinizi oluşturabilirsiniz. Davranışlarını, nadirlik seviyelerini, türlerini ve maksimum seviyelerini tanımlayabilirsiniz.  
+Özel büyüler, yeni oynanış mekanikleri eklemenizi veya mevcut olanları değiştirmenizi sağlar.
+
+## Özel Bir Büyü Kaydetme
+Büyünüzü, eklentiniz **yüklenirken** ancak **etkinleşmeden önce** kaydetmeniz önerilir.
+
+Büyünüzü şu şekilde kaydedebilirsiniz:
+
+```java
+import cn.nukkit.item.enchantment.Enchantment;
+import cn.nukkit.registry.RegisterException;
+
+try {
+    Enchantment.register(new MyEnchantment());
+} catch (RegisterException e) {
+    throw new RuntimeException(e);
+}
+````
+
+## Büyünüzü Tanımlama
+
+Bu sınıfa `getDamageBonus()` gibi metodları override ederek daha gelişmiş davranışlar ekleyebilirsiniz.
+
+```java
+package cn.powernukkitx.exampleplugin.customench;
+
+import cn.nukkit.item.enchantment.Enchantment;
+import cn.nukkit.item.enchantment.EnchantmentType;
+import cn.nukkit.utils.Identifier;
+
+public class MyEnchantment extends Enchantment {
+
+    public MyEnchantment() {
+        super(new Identifier("powernukkitx:foo"), "Test2", Rarity.COMMON, EnchantmentType.ALL);
+    }
+
+    @Override
+    public int getMaxLevel() {
+        return 3;
+    }
+}
+```
+
+<Callout type="info">
+Identifier değeriniz **benzersiz** olmalıdır. Önerilen formatı takip edin: `namespace:enchantment_name`.
+</Callout>
+
+---
+
+## Büyüyü Kaydetme
+
+Sınıfınızı tanımladıktan sonra, büyüyü `onEnable()` içinde kaydedin:
+
+```java
+try {
+    Enchantment.register(new MyEnchantment());
+} catch (RegisterException e) {
+    throw new RuntimeException(e);
+}
+```
+
+---
+
+## Yardım mı lazım?
+
+Yardım gerekiyorsa <a href="https://github.com/PowerNukkitX/ExamplePlugin-Maven">Example Plugin</a> projesine göz atabilir
+veya <a href="https://discord.powernukkitx.org">Discord sunucumuza</a> katılarak destek alabilirsiniz.

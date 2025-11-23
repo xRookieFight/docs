@@ -1,0 +1,76 @@
+import { Callout } from "nextra/components";
+
+# Task Oluşturma
+Task’leri scheduler sistemi kullanarak oluşturabilirsiniz. Task’ler, ana sunucu iş parçacığını engellemeden tekrar eden veya gecikmeli kod çalıştırmanıza olanak tanır.
+
+Task oluşturmanın iki temel yolu vardır: plugin içinde anonim runnable kullanmak veya özel bir Task sınıfı oluşturmak.
+
+---
+
+### Inline Task Oluşturma
+
+Basit task’leri doğrudan PluginBase sınıfınızdan planlayabilirsiniz. Örnek – her 20 tick’te (1 saniye) tekrar eden bir task:
+
+```java
+public class ExamplePlugin extends PluginBase {
+
+    @Override
+    public void onEnable() {
+        this.getServer().getScheduler().scheduleRepeatingTask(this, () -> {
+            this.getLogger().info("Tekrarlayan task çalıştı!");
+        }, 20); // 20 tick = 1 saniye
+    }
+}
+````
+
+Ayrıca gecikmeli bir task de planlayabilirsiniz:
+
+```java
+this.getServer().getScheduler().scheduleDelayedTask(this, () -> {
+    this.getLogger().info("5 saniye sonra gecikmeli task çalıştı!");
+}, 100); // 100 tick = 5 saniye
+```
+
+<Callout type="info">
+Küçük işlemler için inline task’ler idealdir. Daha karmaşık işlemler için özel bir Task sınıfı oluşturmanız önerilir.
+</Callout>
+
+---
+
+### Özel Task Sınıfı Oluşturma
+
+```java filename="ExampleTask.java"
+package com.example.task;
+
+import cn.nukkit.scheduler.Task;
+import cn.nukkit.plugin.Plugin;
+
+public class ExampleTask extends Task {
+
+    private final Plugin plugin;
+
+    public ExampleTask(Plugin plugin) {
+        this.plugin = plugin;
+    }
+
+    @Override
+    public void onRun(int currentTick) {
+        plugin.getLogger().info("Task bu tick'te çalıştı: " + currentTick);
+    }
+}
+```
+
+Task’inizi onEnable fonksiyonu içinde kaydedin:
+
+```java
+@Override
+public void onEnable() {
+    this.getServer().getScheduler().scheduleRepeatingTask(this, new ExampleTask(this), 20);
+}
+```
+
+---
+
+### Yardıma mı ihtiyacınız var?
+
+Yardım gerekiyorsa, <a href="https://github.com/PowerNukkitX/ExamplePlugin-Maven">Example Plugin</a> projesine göz atabilir veya <a href="https://discord.powernukkitx.org">Discord sunucumuza</a> katılabilirsiniz.

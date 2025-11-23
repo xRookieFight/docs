@@ -1,4 +1,7 @@
 {
   "prerequirements": "Gereksinimler",
-  "createplugins": "Eklenti Oluştururken"
+  "createplugins": "Eklenti Oluştururken",
+  "createcommands": "Komut Oluştururken",
+  "createlistener": "Listener Oluştururken",
+  "createtask": "Task Oluştururken"
 }

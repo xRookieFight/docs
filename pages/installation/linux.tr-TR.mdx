@@ -2,14 +2,14 @@ import { Callout, FileTree, Steps, Tabs } from "nextra/components";
 
 # Linux için PowerNukkitX’in Manuel Kurulumu
 
-Aşağıdaki adımlar Debian içindir, ancak diğer Linux dağıtımlarına uyarlanabilir.
+Aşağıdaki adımlar Debian ve Ubuntu içindir, ancak diğer Linux dağıtımlarına uyarlanabilir.
 
-<Callout type="default">Sunucu dosyasını indirmek ve çıkarmak için `wget` veya `curl` ve `unzip` gereklidir.  
-Eğer bunlara sahip değilseniz, `apt install wget unzip` komutu ile kurabilirsiniz.</Callout>
+<Callout type="default">Sunucu dosyasını indirmek ve çıkarmak için `wget` veya `curl` ve `unzip` modülleri gereklidir.  
+Eğer bunlara sahip değilseniz, `sudo apt install wget unzip curl` komutu ile bu modülleri yükleyebilirsiniz.</Callout>
 
 <Steps>
     ### PowerNukkitX için bir klasör oluşturun
-    PowerNukkitX için bir klasör oluşturun, örneğin `server` :
+    PowerNukkitX için bir klasör oluşturun, örneğin `server`:
     ```bash
     mkdir server
     ```
@@ -36,10 +36,10 @@ Eğer bunlara sahip değilseniz, `apt install wget unzip` komutu ile kurabilirsi
     </Tabs>
 
     ### Sunucuyu başlatın
-    PNX sunucusunu başlatmak için Java21’in yüklü olduğundan emin olun, değilse lütfen kurun (<a href="https://docs-pnx.pages.dev/requirements">gereksinimler</a>) :
+    PNX sunucusunu başlatmak için Java 21’in yüklü olduğundan emin olun, değilse lütfen kurun (<a href="https://docs.powernukkitx.org/requirements">gereksinimler</a>) :
 
     ### Başlatma komutları
-    PNX’i başlatmak için en çok önerilen bayraklar aşağıdadır, komutu olduğu gibi çalıştırabilirsiniz:
+    PNX’i başlatmak için en çok önerilen komut aşağıdadır, komutu olduğu gibi çalıştırabilirsiniz:
     ```bash
     java -Dfile.encoding=UTF-8 \
         -Djansi.passthrough=true \
@@ -53,6 +53,11 @@ Eğer bunlara sahip değilseniz, `apt install wget unzip` komutu ile kurabilirsi
         -jar powernukkitx-shaded.jar
     ```
 
+    Daha sonra sunucu için kullanacağınız dili seçin. Dili seçtiğinizde sunucu otomatikmen başlatılacaktır.
+
+    Sunucu başlatıldıktan sonra klasör yapısı otomatik olarak genişleyecek ve şöyle görünecektir:
+
+    ### Klasör Yapısı
     Başlattıktan sonra klasör yapınız aşağıdaki gibi görünmelidir:
 
     <FileTree>

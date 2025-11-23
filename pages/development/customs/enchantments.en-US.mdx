@@ -1,0 +1,70 @@
+import { Callout } from "nextra/components";
+
+# Custom Enchantments
+In PNX, you can create your own custom enchantments. You can define their behavior, rarity, type, and maximum level.  
+Custom enchantments allow you to introduce new gameplay mechanics or modify existing ones.
+
+## Registering a Custom Enchantment
+It is recommended to register your enchantment while your plugin is **loaded**, but before it is **enabled**.
+
+You can register your enchantment like this:
+
+```java
+import cn.nukkit.item.enchantment.Enchantment;
+import cn.nukkit.registry.RegisterException;
+
+try {
+    Enchantment.register(new MyEnchantment());
+} catch (RegisterException e) {
+    throw new RuntimeException(e);
+}
+````
+
+## Defining Your Enchantment
+
+You may add more logic by overriding additional methods such as `getDamageBonus()`, etc.
+
+```java
+package cn.powernukkitx.exampleplugin.customench;
+
+import cn.nukkit.item.enchantment.Enchantment;
+import cn.nukkit.item.enchantment.EnchantmentType;
+import cn.nukkit.utils.Identifier;
+
+public class MyEnchantment extends Enchantment {
+
+    public MyEnchantment() {
+        super(new Identifier("powernukkitx:foo"), "Test2", Rarity.COMMON, EnchantmentType.ALL);
+    }
+
+    @Override
+    public int getMaxLevel() {
+        return 3;
+    }
+}
+```
+
+<Callout type="info">
+Your Identifier **must be unique**. Follow the recommended format: `namespace:enchantment_name`.
+</Callout>
+
+---
+
+## Registering the Enchantment
+
+After defining your class, register it inside `onEnable()`:
+
+```java
+try {
+    Enchantment.register(new MyEnchantment());
+} catch (RegisterException e) {
+    throw new RuntimeException(e);
+}
+```
+
+---
+
+## Need Help?
+
+If you need assistance, check out the <a href="https://github.com/PowerNukkitX/ExamplePlugin-Maven">Example Plugin</a>
+or join our <a href="https://discord.powernukkitx.org">Discord server</a> for support.

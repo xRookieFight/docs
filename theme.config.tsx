@@ -14,7 +14,7 @@ const config: DocsThemeConfig = {
         link: 'https://github.com/PowerNukkitX/PowerNukkitX',
     },
     chat: {
-        link: 'https://discord.com',
+        link: 'https://discord.powernukkitx.org',
     },
     darkMode: true,
     docsRepositoryBase: 'https://github.com/PowerNukkitX/docs',
@@ -26,8 +26,8 @@ const config: DocsThemeConfig = {
 //    primarySaturation: 0,
     head: function useHead() {
 
-        const description = "PowerNukkitX Docs"
-        const title = "PowerNukkitX - Docs"
+        const description = "PowerNukkitX Documentations"
+        const title = "PowerNukkitX - Documentations"
 
         return (
             <>
@@ -36,7 +36,7 @@ const config: DocsThemeConfig = {
                       content={description}/>
 
                 <meta property="og:type" content="website"/>
-                <meta property="og:url" content="https://v2.powernukkitx.com/team"/>
+                <meta property="og:url" content="https://powernukkitx.org"/>
                 <meta property="og:title" content={title}/>
                 <meta property="og:description"
                       content={description}/>
@@ -45,7 +45,7 @@ const config: DocsThemeConfig = {
                 <meta property="og:image:width" content="100"/>
                 <meta property="og:image:height" content="100"/>
 
-                <meta property="twitter:url" content="https://v2.powernukkitx.com/team"/>
+                <meta property="twitter:url" content="https://powernukkitx.org"/>
                 <meta property="twitter:title" content={title}/>
                 <meta property="twitter:description"
                       content={description}/>
@@ -64,7 +64,7 @@ const config: DocsThemeConfig = {
         const {asPath, pathname, query} = useRouter();
 
         if (['/'].includes(asPath)) {
-            return { titleTemplate: 'PowerNukkitX | Docs' };
+            return { titleTemplate: 'PowerNukkitX | Documentations' };
         }
 
         return { titleTemplate: '%s | Docs' };

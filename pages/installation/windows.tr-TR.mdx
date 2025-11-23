@@ -12,10 +12,10 @@ Aşağıdaki adımlar Windows içindir.
     Oluşturduğunuz klasörü açın (ör. `server`).
 
     ### PowerNukkitX sunucusunu indirin
-    <a href="https://github.com/PowerNukkitX/PowerNukkitX/releases/download/snapshot/powernukkitx-shaded.jar">PowerNukkitX</a> dosyasını indirin ve `server` klasörünün içine yerleştirin.
+    Github aracılığıyla <a href="https://github.com/PowerNukkitX/PowerNukkitX/releases/download/snapshot/powernukkitx-shaded.jar">powernukkitx-shaded.jar</a> dosyasını indirin ve `server` klasörünün içine yerleştirin.
 
     ### Başlatma dosyası oluşturun
-    `server` klasörünün içinde `start.bat` adında bir dosya oluşturun ve içine şu içeriği ekleyin:
+    `server` klasörünün içinde `start.bat` adında bir dosya oluşturun ve içine şu kodu ekleyin:
     ```bat
     java -Dfile.encoding=UTF-8 ^
         -Djansi.passthrough=true ^
@@ -30,7 +30,7 @@ Aşağıdaki adımlar Windows içindir.
     ```
 
     ### İlk klasör yapısı
-    Klasörünüz şimdi şöyle görünmelidir:
+    Klasörünüz şöyle görünmelidir:
 
     <FileTree>
         <FileTree.Folder name="server" defaultOpen>
@@ -42,7 +42,9 @@ Aşağıdaki adımlar Windows içindir.
     ### Sunucuyu başlatın
     Sunucuyu başlatmak için `start.bat` dosyasına çift tıklayın.
 
-    Başlattıktan sonra klasör yapısı otomatik olarak genişleyecek ve şöyle görünecektir:
+    Sunucu için kullanacağınız dili seçin. Dili seçtiğinizde sunucu otomatikmen başlatılacaktır.
+
+    Sunucu başlatıldıktan sonra klasör yapısı otomatik olarak genişleyecek ve şöyle görünecektir:
 
     <FileTree>
         <FileTree.Folder name="server" defaultOpen>
@@ -77,14 +79,18 @@ Aşağıdaki adımlar Windows içindir.
     Artık sunucunuza, sunucunuzun IP adresini ve varsayılan `19132` portunu kullanarak bağlanabilirsiniz.
 
     <Callout type="error">
-        Uyarı: Bazı kişiler yerel IP `127.0.0.1` ile sunucularına bağlanamayabilir.  
-        Bu durumda LAN IP’niz ile bağlanmayı deneyin (örneğin `192.168.x.x`).
+        Uyarı: Bazı kişiler yerel IP adresi `127.0.0.1` ile sunucularına bağlanamayabilir.  
+        Bu durumda LAN IP adresiniz ile bağlanmayı deneyin (örneğin `192.168.x.x`).
 
-        Windows 10’da, Minecraft for Windows (UWP) varsayılan olarak `127.0.0.1` loopback bağlantısını engeller.  
+        Sunucu adresi için sakın `localhost` adresini kullanmayın.
+
+        Windows 10 ve Windows 11’de, Minecraft for Windows (UWP) varsayılan olarak `127.0.0.1` IP adresi loopback bağlantısını engeller.  
         Bunu etkinleştirmek için **PowerShell’i Yönetici olarak** açın ve şunu çalıştırın:
         ```powershell
         CheckNetIsolation LoopbackExempt -a -n=Microsoft.MinecraftUWP_8wekyb3d8bbwe
         ```
         (İşlemi geri almak için: `CheckNetIsolation LoopbackExempt -d -n=Microsoft.MinecraftUWP_8wekyb3d8bbwe`.)
+
+        Minecraft oyun platformunu UWP'den GDK'ya çevirdiğinden dolayı bu işlem 1.21.120 ve ileri sürümlerde çalışmayacaktır.
     </Callout>
 </Steps>

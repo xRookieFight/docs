@@ -1,0 +1,63 @@
+import { Callout } from "nextra/components";
+
+# Listener Oluşturma
+Listener oluşturmanın iki yolu vardır: Listener arayüzünü yeni bir sınıfta implement edip onEnable içinde kaydetmek veya PluginBase içinde inline event handler kullanmak.
+
+### PluginBase ile Kayıt Etme
+
+Event handler’ları doğrudan PluginBase alt sınıfınıza ekleyin. Örnek:
+
+```java
+public class ExamplePlugin extends PluginBase implements Listener {
+
+    @Override
+    public void onEnable() {
+        this.getServer().getPluginManager().registerEvents(this, this);
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        player.sendMessage("Hoş geldin, " + player.getName() + "!");
+    }
+}
+````
+
+<Callout type="info">
+Küçük eklentiler için inline event handler kullanmak uygundur. Daha büyük projelerde, listener’ları ayrı sınıflara bölmek daha iyi bir düzen sağlar.
+</Callout>
+
+### Yeni Listener Sınıfı ile Kayıt Etme
+
+```java
+package com.example.listener;
+
+import cn.nukkit.event.EventHandler;
+import cn.nukkit.event.Listener;
+import cn.nukkit.event.player.PlayerJoinEvent;
+import cn.nukkit.Player;
+
+public class JoinListener implements Listener {
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        player.sendMessage("Hoş geldin, " + player.getName() + "!");
+    }
+}
+```
+
+Listener sınıfınızı plugin etkinleştiğinde kaydetmeniz gerekir:
+
+```java
+@Override
+public void onEnable() {
+    this.getServer().getPluginManager().registerEvents(new JoinListener(), this);
+}
+```
+
+Listener sınıfınızı import etmeyi unutmayın.
+
+## Yardıma mı ihtiyacınız var?
+
+Yardım gerekiyorsa, <a href="https://github.com/PowerNukkitX/ExamplePlugin-Maven">Example Plugin</a> projesine göz atabilir veya destek için <a href="https://discord.powernukkitx.org">Discord sunucumuza</a> katılabilirsiniz.

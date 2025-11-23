@@ -42,6 +42,8 @@ Les étapes suivantes sont pour Windows.
     ### Démarrer le serveur
     Double-cliquez sur `start.bat` pour démarrer le serveur.
 
+    Sélectionnez la langue que vous souhaitez utiliser pour le serveur. Une fois la langue sélectionnée, le serveur démarrera automatiquement.
+
     Après le démarrage, la structure du dossier s’élargira automatiquement pour ressembler à ceci :
 
     <FileTree>
@@ -80,11 +82,15 @@ Les étapes suivantes sont pour Windows.
         Attention : certaines personnes peuvent ne pas réussir à se connecter à leur serveur en utilisant l’adresse IP locale `127.0.0.1`.  
         Si cela se produit, essayez de vous connecter avec votre adresse IP locale (par exemple `192.168.x.x`).
 
-        Sous Windows 10, Minecraft pour Windows (UWP) bloque par défaut la boucle locale vers `127.0.0.1`.  
+        N'utilisez surtout pas l'adresse `localhost` pour l'adresse du serveur.
+
+        Sous Windows 10 & Windows 11, Minecraft pour Windows (UWP) bloque par défaut la boucle locale vers `127.0.0.1`.  
         Pour l’autoriser, ouvrez **PowerShell en tant qu’administrateur** et exécutez :
         ```powershell
         CheckNetIsolation LoopbackExempt -a -n=Microsoft.MinecraftUWP_8wekyb3d8bbwe
         ```
         (Vous pouvez annuler cela avec : `CheckNetIsolation LoopbackExempt -d -n=Microsoft.MinecraftUWP_8wekyb3d8bbwe`.)
+
+        Comme Minecraft a migré sa plateforme de jeu de UWP vers GDK, cette opération ne fonctionnera pas dans les versions 1.21.120 et ultérieures.
     </Callout>
 </Steps>

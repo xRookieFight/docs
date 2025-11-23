@@ -1,4 +1,7 @@
 {
   "prerequirements": "Prerequirements",
-  "createplugins": "Create a Plugin"
+  "createplugins": "Create a Plugin",
+  "createcommands": "Create a Command",
+  "createlistener": "Create a Listener",
+  "createtask": "Create a Task"
 }

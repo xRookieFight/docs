@@ -1,0 +1,80 @@
+
+import { Callout, FileTree, Steps, Tabs } from "nextra/components";
+
+# Komut Oluşturma
+Komutu iki şekilde oluşturabilirsiniz, yeni komut sınıfı açıp command map'e register ederek veya PluginBase sınıfınızda onCommand fonksiyonu açıp plugin.ymlden register ederek oluşturabilirsiniz.
+
+### Komutu onCommand fonksiyonu ile kaydetme
+
+PluginBase classınıza onCommand fonksiyonunu ekleyin. Örnek:
+
+```java
+public class ExamplePlugin extends PluginBase {
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (command.getName().equalsIgnoreCase("greet")) {
+            if (args.length > 0) {
+                sender.sendMessage("Hello, " + args[0] + "!");
+            } else {
+                sender.sendMessage("Hello!");
+            }
+            return true;
+        }
+        return false;
+    }
+}
+```
+
+```yaml filename="plugin.yml"
+name: ExamplePlugin
+main: com.example.ExamplePlugin
+version: 1.0.0
+commands:
+   greet:
+     description: Greet a player
+     usage: /greet [name]
+     permission: greet.permission
+```
+<Callout type="info">
+onCommand fonksiyonunu küçük ve hızlı komutlar için kullanın. Daha zengin ve gelişmiş kaynaklar için lütfen yeni bir command classı oluşturun.
+</Callout>
+
+### Yeni komut sınıfı oluşturarak kaydetme
+```java filename="GreetCommand.java"
+package com.example.command;
+
+import cn.nukkit.command.Command;
+import cn.nukkit.command.CommandSender;
+
+public class GreetCommand extends Command {
+
+    public GreetCommand() {
+        super("greet", "Greet a player", "/greet [name]");
+        this.setPermission("greet.permission");
+    }
+
+    @Override
+    public boolean execute(CommandSender sender, String label, String[] args) {
+        if (args.length > 0) {
+            sender.sendMessage("Hello, " + args[0] + "!");
+        } else {
+            sender.sendMessage("Hello!");
+        }
+        return true;
+    }
+}
+```
+
+Komut sınıfınızı lütfen plugin açılırken kaydedin.
+
+```java
+@Override
+public void onEnable() {
+    this.getServer().getCommandMap().register("greet", new GreetCommand());
+}
+```
+
+Komut sınıfınızı import etmeyi unutmayın.
+
+### Yardıma mı ihtiyacınız var?
+Yardıma ihtiyacınız olursa <a href="https://github.com/PowerNukkitX/ExamplePlugin-Maven">Örnek eklenti</a>ye göz atabilir veya <a href="https://discord.powernukkitx.org">Discord sunucumuza</a> katılarak yardım isteyebilirsiniz.

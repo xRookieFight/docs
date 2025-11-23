@@ -1,5 +1,6 @@
 {
   "blocks": "Custom Blocks",
   "items": "Custom Items",
-  "entities": "Custom Entities"
+  "entities": "Custom Entities",
+  "enchantments": "Custom Enchantments"
 }
